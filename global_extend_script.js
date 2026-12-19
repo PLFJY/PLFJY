@@ -41,11 +41,6 @@ const extraRemoteRuleProviders = [
     target: currentSelectName
   },
   {
-    id: "steam_download",
-    url: "https://cdn.jsdelivr.net/gh/Femoon/clash-rules/steam.yaml",
-    target: "DIRECT"
-  },
-  {
     id: "mozilla",
     url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Mozilla/Mozilla.yaml",
     target: "DIRECT"
@@ -163,6 +158,28 @@ const customProxyGroups = [
     excludeProxyServers: ["jp"],
   },
   {
+    name: "🎮 Steam",
+    type: "select",
+    remoteRuleProviders: [
+      {
+        id: "steam",
+        url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steam/Steam.yaml"
+      },
+      {
+        id: "steamregioncheck",
+        url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steamregioncheck/Steamregioncheck.yaml"
+      },
+      {
+        id: "steamunlocked",
+        url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steamunlocked/Steamunlocked.yaml"
+      },
+      {
+        id: "steaminventoryhelper",
+        url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/Steaminventoryhelper/Steaminventoryhelper.yaml"
+      }
+    ]
+  },
+  {
     name: "🪟 微软服务",
     type: "select",
     proxies: null,
@@ -176,7 +193,6 @@ const customProxyGroups = [
   {
     name: "🌍 Google",
     type: "select",
-    proxies: null,
     remoteRuleProviders: [
       {
         id: "gemini",
