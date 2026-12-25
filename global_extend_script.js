@@ -54,6 +54,11 @@ const extraRemoteRuleProviders = [
     id: "wechat",
     url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/WeChat/WeChat.yaml",
     target: "DIRECT"
+  },
+  {
+    id: "github",
+    url: "https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Clash/GitHub/GitHub.yaml",
+    target: currentSelectName
   }
 ];
 
@@ -439,8 +444,8 @@ function main(config) {
   config["rules"] = assembleFinalRules(
     [
       ...prependRule,
-      ...rulesFromCustomGroups,
       ...rulesFromExtraProviders
+      ...rulesFromCustomGroups,
     ],
     appendRule,
     currentSelectName
